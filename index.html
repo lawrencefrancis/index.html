@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>KUN HYUNDAI - Customer Support</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;600;700&family=Montserrat:wght@700;800;900&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', 'Noto Sans Tamil', sans-serif;
+            background: linear-gradient(135deg, #001f3f 0%, #003d7a 50%, #0066cc 100%);
+            min-height: 100vh;
+            padding: 20px 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow-x: hidden;
+        }
+        
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(255,255,255,.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+            opacity: 0.5;
+        }
+        
+        .container {
+            max-width: 600px;
+            width: 100%;
+            position: relative;
+            z-index: 10;
+        }
+        
+        /* KUN HYUNDAI Logo Section */
+        .brand-header {
+            background: linear-gradient(135deg, rgba(255,255,255,0.15) 0%, rgba(255,255,255,0.05) 100%);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 25px;
+            padding: 40px 20px;
+            text-align: center;
+            margin-bottom: 30px;
+            box-shadow: 0 15px 50px rgba(0,0,0,0.3);
+            animation: slideDown 0.8s ease-out;
+        }
+        
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .kun-logo {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 52px;
+            font-weight: 900;
+            color: #ffffff;
+            text-shadow: 0 4px 20px rgba(0,0,0,0.5);
+            letter-spacing: 10px;
+            margin-bottom: 12px;
+            animation: glow 2s ease-in-out infinite;
+        }
+        
+        @keyframes glow {
+            0%, 100% {
+                text-shadow: 0 4px 20px rgba(255,255,255,0.3), 0 0 40px rgba(255,255,255,0.2);
+            }
+            50% {
+                text-shadow: 0 4px 30px rgba(255,255,255,0.6), 0 0 60px rgba(255,255,255,0.4);
+            }
+        }
+        
+        .hyundai-subtitle {
+            font-size: 22px;
+            color: #e0e0e0;
+            font-weight: 600;
+            letter-spacing: 4px;
+        }
+        
+        /* Form Card */
+        .form-card {
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(20px);
+            border-radius: 25px;
+            padding: 45px 35px;
+            box-shadow: 0 25px 60px rgba(0,0,0,0.4);
+            animation: slideUp 0.8s ease-out;
+        }
+        
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* BIG Customer Live Support Badge */
+        .support-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background: linear-gradient(135deg, #002c5f 0%, #0047AB 100%);
+            color: white;
+            padding: 18px 40px;
+            border-radius: 50px;
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 25px;
+            box-shadow: 0 8px 30px rgba(0, 44, 95, 0.5);
+            animation: badgePulse 2s ease-in-out infinite;
+        }
+        
+        @keyframes badgePulse {
+            0%, 100% {
+                box-shadow: 0 8px 30px rgba(0, 44, 95, 0.5);
+            }
+            50% {
+                box-shadow: 0 12px 40px rgba(0, 44, 95, 0.7);
+            }
+        }
+        
+        .support-icon {
+            font-size: 24px;
+            animation: iconBounce 1.5s ease-in-out infinite;
+        }
+        
+        @keyframes iconBounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-3px); }
+        }
+        
+        .form-title {
+            color: #002c5f;
+            font-size: 30px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+        
+        .form-subtitle {
+            color: #666;
+            font-size: 18px;
+            margin-bottom: 35px;
+            font-weight: 500;
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: #002c5f;
+            font-size: 17px;
+        }
+        
+        .input-wrapper {
+            position: relative;
+        }
+        
+        .input-icon {
+            position: absolute;
+            left: 18px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 22px;
+            z-index: 2;
+        }
+        
+        input, textarea, select {
+            width: 100%;
+            padding: 18px 18px 18px 55px;
+            border: 2px solid #e0e6ed;
+            border-radius: 15px;
+            font-size: 17px;
+            font-family: 'Poppins', 'Noto Sans Tamil', sans-serif;
+            transition: all 0.3s ease;
+            background: #f8f9fa;
+        }
+        
+        select {
+            cursor: pointer;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23002c5f' d='M6 9L1 4h10z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 20px center;
+            padding-right: 45px;
+        }
+        
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: #0047AB;
+            background: white;
+            box-shadow: 0 0 0 5px rgba(0, 71, 171, 0.1);
+            transform: translateY(-2px);
+        }
+        
+        textarea {
+            min-height: 140px;
+            resize: vertical;
+            padding-left: 18px;
+        }
+        
+        button {
+            width: 100%;
+            padding: 22px;
+            background: linear-gradient(135deg, #002c5f 0%, #0047AB 100%);
+            color: white;
+            border: none;
+            border-radius: 15px;
+            font-size: 20px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Poppins', 'Noto Sans Tamil', sans-serif;
+            box-shadow: 0 8px 25px rgba(0, 44, 95, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.6s;
+        }
+        
+        button:hover::before {
+            left: 100%;
+        }
+        
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(0, 44, 95, 0.5);
+        }
+        
+        button:active {
+            transform: translateY(-1px);
+        }
+        
+        .success-message {
+            display: none;
+            background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            margin-top: 25px;
+            font-size: 17px;
+            font-weight: 600;
+            animation: successPop 0.5s ease-out;
+            box-shadow: 0 8px 25px rgba(40, 167, 69, 0.4);
+        }
+        
+        @keyframes successPop {
+            0% {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+        
+        .success-icon {
+            font-size: 50px;
+            display: block;
+            margin-bottom: 10px;
+        }
+        
+        /* Mobile */
+        @media (max-width: 480px) {
+            .kun-logo {
+                font-size: 38px;
+                letter-spacing: 6px;
+            }
+            
+            .hyundai-subtitle {
+                font-size: 17px;
+                letter-spacing: 3px;
+            }
+            
+            .support-badge {
+                font-size: 17px;
+                padding: 15px 30px;
+            }
+            
+            .form-card {
+                padding: 35px 25px;
+            }
+            
+            .form-title {
+                font-size: 26px;
+            }
+            
+            .form-subtitle {
+                font-size: 16px;
+            }
+            
+            label {
+                font-size: 16px;
+            }
+            
+            input, textarea, select {
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- KUN HYUNDAI Brand Header -->
+        <div class="brand-header">
+            <div class="kun-logo">KUN HYUNDAI</div>
+            <div class="hyundai-subtitle">SERVICE CENTER</div>
+        </div>
+        
+        <!-- Form Card -->
+        <div class="form-card">
+            <div style="text-align: center;">
+                <!-- BIG Customer Live Support Badge -->
+                <div class="support-badge">
+                    <span class="support-icon">⚡</span>
+                    <span>Customer Live Support</span>
+                </div>
+                
+                <h1 class="form-title">Customer Support Form</h1>
+                <p class="form-subtitle">வாடிக்கையாளர் ஆதரவு படிவம்</p>
+            </div>
+            
+            <form id="complaintForm">
+                <div class="form-group">
+                    <label>Branch Name / கிளை பெயர்</label>
+                    <div class="input-wrapper">
+                        <span class="input-icon">📍</span>
+                        <select id="branchName" required>
+                            <option value="">Select Branch / கிளை தேர்வு செய்யவும்</option>
+                            <option value="AMBATTUR 1">AMBATTUR 1</option>
+                            <option value="AMBATTUR 2">AMBATTUR 2</option>
+                            <option value="ANNASALAI">ANNASALAI</option>
+                            <option value="KATTIVAKKAM">KATTIVAKKAM</option>
+                            <option value="ADYAR">ADYAR</option>
+                            <option value="PALLIKARANAI">PALLIKARANAI</option>
+                            <option value="KATTUPAKKAM">KATTUPAKKAM</option>
+                            <option value="AVADI">AVADI</option>
+                            <option value="SHOLINGANALLUR">SHOLINGANALLUR</option>
+                            <option value="ARUMBAKKAM">ARUMBAKKAM</option>
+                            <option value="SINGAPERMAL KOVIL">SINGAPERMAL KOVIL</option>
+                            <option value="MADHAVARAM">MADHAVARAM</option>
+                            <option value="CUDDALORE">CUDDALORE</option>
+                            <option value="PUDHUCHERY">PUDHUCHERY</option>
+                            <option value="KARAIKAL">KARAIKAL</option>
+                            <option value="NELLORE">NELLORE</option>
+                            <option value="KAVALI">KAVALI</option>
+                            <option value="SULLURPET">SULLURPET</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label>Vehicle Number / வாகன எண்</label>
+                    <div class="input-wrapper">
+                        <span class="input-icon">🚙</span>
+                        <input type="text" id="vehicleNumber" placeholder="TN01AB1234" required autocomplete="off">
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label>Mobile Number / மொபைல் எண்</label>
+                    <div class="input-wrapper">
+                        <span class="input-icon">📱</span>
+                        <input type="tel" id="mobileNumber" placeholder="9876543210" required pattern="[0-9]{10}" autocomplete="off">
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label>Your Complaint / உங்கள் பிரச்சனை</label>
+                    <textarea id="complaint" placeholder="உங்கள் பிரச்சனையை விரிவாக எழுதுங்கள்..." required></textarea>
+                </div>
+                
+                <button type="submit" id="submitBtn">
+                    Submit Complaint / சமர்ப்பிக்கவும்
+                </button>
+            </form>
+            
+            <div class="success-message" id="successMsg">
+                <span class="success-icon">✓</span>
+                <strong>Your Complaint has been submitted!</strong><br>
+                <strong>உங்கள் பிரச்சனை பதிவு செய்யப்பட்டது!</strong><br>
+                We will contact you soon.
+            </div>
+        </div>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
+
+    <script>
+        const firebaseConfig = {
+            apiKey: "AIzaSyB-xXgiCAl-CGbEn32bGUBfbozighsodWI",
+            authDomain: "kun--complaints-live-track.firebaseapp.com",
+            databaseURL: "https://kun--complaints-live-track-default-rtdb.firebaseio.com",
+            projectId: "kun--complaints-live-track",
+            storageBucket: "kun--complaints-live-track.firebasestorage.app",
+            messagingSenderId: "809703843260",
+            appId: "1:809703843260:web:cbbf2a912617f8e4c8f7b9"
+        };
+
+        firebase.initializeApp(firebaseConfig);
+        const database = firebase.database();
+
+        document.getElementById('complaintForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const submitBtn = document.getElementById('submitBtn');
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '⏳ Submitting... / சமர்ப்பிக்கிறது...';
+            
+            const branchName = document.getElementById('branchName').value;
+            const vehicleNumber = document.getElementById('vehicleNumber').value;
+            const mobileNumber = document.getElementById('mobileNumber').value;
+            const complaintText = document.getElementById('complaint').value;
+            
+            const now = new Date();
+            const timestamp = now.toLocaleString('en-IN', { 
+                timeZone: 'Asia/Kolkata',
+                day: '2-digit',
+                month: '2-digit',
+                year: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit',
+                hour12: true
+            });
+            
+            const complaintData = {
+                branch: branchName,
+                vehicle: vehicleNumber,
+                mobile: mobileNumber,
+                complaint: complaintText,
+                status: 'received',
+                timestamp: timestamp,
+                createdAt: firebase.database.ServerValue.TIMESTAMP
+            };
+            
+            database.ref('complaints').push(complaintData)
+                .then(() => {
+                    document.getElementById('successMsg').style.display = 'block';
+                    document.getElementById('complaintForm').reset();
+                    
+                    setTimeout(() => {
+                        document.getElementById('successMsg').style.display = 'none';
+                    }, 5000);
+                    
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = 'Submit Complaint / சமர்ப்பிக்கவும்';
+                })
+                .catch((error) => {
+                    alert('Error. Please try again.');
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = 'Submit Complaint / சமர்ப்பிக்கவும்';
+                });
+        });
+    </script>
+</body>
+</html>
